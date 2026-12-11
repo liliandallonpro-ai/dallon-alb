@@ -23,6 +23,4 @@ metadata:
 spec:
   type: load-balancer
   lifecycle: experimental
-  owner: devops
-  dependsOn:
-    - component:terraform-aws-vpc
+  owner: demo-team
