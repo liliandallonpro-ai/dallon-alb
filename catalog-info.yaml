@@ -1,0 +1,28 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: dallon-alb
+  title: ALB public Resto (DALLON)
+  description: Application Load Balancer public (restaurant-alb-public) devant l'Auto Scaling Group du TP6. Port 80 -> site Resto, port 8080 -> netdata.
+  annotations:
+    aws.amazon.com/region: us-east-1
+    aws.amazon.com/load-balancer-name: restaurant-alb-public
+    aws.amazon.com/dns-name: restaurant-alb-public-1225002090.us-east-1.elb.amazonaws.com
+  tags:
+    - aws
+    - alb
+    - load-balancer
+    - terraform
+  links:
+    - url: http://restaurant-alb-public-1225002090.us-east-1.elb.amazonaws.com
+      title: Site Resto
+      icon: web
+    - url: http://restaurant-alb-public-1225002090.us-east-1.elb.amazonaws.com:8080
+      title: Netdata (monitoring)
+      icon: dashboard
+spec:
+  type: load-balancer
+  lifecycle: experimental
+  owner: devops
+  dependsOn:
+    - component:terraform-aws-vpc
